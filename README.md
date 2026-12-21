@@ -156,6 +156,10 @@ for tools that want the source without the file.
   kept for every later use; anything else that must not keep memory between
   uses is tagged `reset:"-"` and handled by hand, or released through
   `release=`.
+- `Reset` does not take back views handed out before it. A slice of a kept
+  array, or a string built on it with `unsafe`, sees the zeroes `Reset`
+  writes and later the data of the next use. Copy what must outlive the use,
+  and keep no pointer to the value once it is reset or back in a pool.
 - A nested value's `Reset()` is called after the bulk assignment, so it sees
   its own state, not zeroes.
 - A generic struct gets one `Reset` for all its instantiations
